@@ -1,19 +1,21 @@
 ### Common Attributes
 All notification types have as base attributes:
 
-- id: ID of the notification.
-- tag: String identifier for a notification.
-- smallIcon: Notification icon
-- largeIcon: Large icon that is shown in the notification
-- contentIntent: Supply a PendingIntent to send when the notification is clicked.
-- autoCancel: Makes the notification cancel when you press on it.
-- timeoutAfter: Specifies the time at which this notification should be canceled.
-- subText: Information displayed in the header area of the notification
+| Name | Description |
+| --- | --- |
+| id | ID of the notification |
+| tag | String identifier for a notification. |
+| smallIcon | Notification icon |
+| largeIcon | Large icon that is shown in the notification |
+| contentIntent | Supply a PendingIntent to send when the notification is clicked. |
+| autoCancel | Makes the notification cancel when you press on it. |
+| timeoutAfter | Specifies the time at which this notification should be canceled. |
+| subText | Information displayed in the header area of the notification. |
 
 ### Actions
 Through actions, it is possible to add buttons to the notification, allowing tasks or commands to be executed quickly. There are 2 types of actions:
 
-- Action : Adds a basic action to the notification
+- Action : Adds a basic action to the notification.
 - ReplyAction: Action that allows you to enter text directly into the notification.
 
 Only up to 3 action buttons are allowed (According to [Android](https://developer.android.com/develop/ui/views/notifications/build-notification?hl=es-419#Actions)). However, some types of notifications, such as [incoming call notifications](https://github.com/vanskarner/SimpleNotify/wiki/Notification-Types#call), already have two pre-assigned actions, limiting the ability to add just one additional action.
@@ -84,8 +86,8 @@ SimpleNotify.with(context)
     .show()
 ```
 
-### Canales
-Starting from API 26, channels must be specified. If no channels are specified, SimpleNotify will assign default channels based on the type of notification to be displayed or generated. These are the channels managed by SimpleNotify if no channel is specified:
+### Channels
+Starting from API 26, channels must be specified. If no channels are specified, SimpleNotify will assign default channels based on the type of notification to be displayed or generated. These are the channels managed by **SimpleNotify** if no channel is specified:
 
 - Default channel: Used for all notification types except for **Call**, **DuoMessaging**, **GroupMessaging**, and those using the progress function.
 - Default channel for progress: Used for notifications that use the progress function.
@@ -128,9 +130,14 @@ SimpleNotify.with(context)
 
 //Any notification that activates the notification grouping feature:
 SimpleNotify.with(context)
-    .asBasic {
-        title = "Peru: Corrupt pact and millionaire arms purchases"
-        text = "Emergencies in health, housing and education are left aside"
+    .asInbox {
+        title = "3 New mails from Dina"
+        text = "3 new messages from the unpresentable"
+        lines = arrayListOf(
+            "Cover-up of fugitive Cerrón.",
+            "Cover-up of fugitive Nicanor.",
+            "Work to favor The Pact."
+        )
     }
     .extras {
         groupKey = "Samples"
@@ -145,7 +152,7 @@ SimpleNotify.with(context)
 
 Starting from API 24, [Android automatically groups notifications](https://developer.android.com/develop/ui/views/notifications/group?hl=es-419#automatic-grouping) if no group key is specified.
 
-## Extras
+### Extras
 You can add more details to your final notification and even modify the default values of each notification type using the `extras()` method.
 
 ```Kotlin
