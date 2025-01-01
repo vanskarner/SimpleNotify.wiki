@@ -123,7 +123,7 @@ SimpleNotify.with(context)
        //You could also not specify “you”, but it will have a generic image as a photo.
         you = Person.Builder()
                 .setName("You")
-                .setIcon(activity.iconFromAssets("sample_avatar.jpg"))
+                .setIcon(youIcon)
                 .build()
         messages = arrayListOf(
                 NotifyMessaging.YourMsg(
@@ -215,13 +215,13 @@ Use it to customize the design of your notifications.
 |![custom_expanded](https://github.com/user-attachments/assets/4c332cf9-7952-4d8e-be04-e09bf21cad69)|![custom_collapsed](https://github.com/user-attachments/assets/a0badd42-5b21-493a-8950-03f6c862f901)|
 
 ```Kotlin
-SimpleNotify.with(activity)
+SimpleNotify.with(context)
     .asCustomDesign {
         smallRemoteViews = {
-            RemoteViews(activity.packageName, R.layout.small_notification_1)
+            RemoteViews(packageName, R.layout.small_notification_1)
         }
         largeRemoteViews = {
-            RemoteViews(activity.packageName, R.layout.large_notification_1)
+            RemoteViews(packageName, R.layout.large_notification_1)
         }
     }
     .show()
